@@ -1,0 +1,14 @@
+--- src/connectors/codex-cli.original.ts	2026-04-15 04:21:52.431691800 +0800
++++ src/connectors/codex-cli.ts	2026-04-15 04:21:35.465173900 +0800
+@@ -14,7 +14,10 @@
+       command: 'codex',
+       displayName: 'OpenAI Codex CLI',
+       buildArgs: (prompt: string, _config: LLMConfig) => {
+-        return ['-q', prompt];
++        return ['exec', '--skip-git-repo-check', '--sandbox', 'read-only', prompt];
++      },
++      buildStdinArgs: (_config: LLMConfig) => {
++        return ['exec', '--skip-git-repo-check', '--sandbox', 'read-only', '-'];
+       },
+     });
+   }
